@@ -58,6 +58,19 @@ class BreakEvenCalculationTests(unittest.TestCase):
         self.assertLess(result.contribution_margin, 0)
         self.assertIsNone(result.break_even_quantity)
 
+    def test_negative_inputs_are_rejected(self):
+        valid = {
+            "fixed_costs": 240_000,
+            "selling_price": 450,
+            "variable_cost": 260,
+            "quantity": 1_800,
+        }
+        for field in valid:
+            with self.subTest(field=field):
+                values = {**valid, field: -1}
+                with self.assertRaises(ValueError):
+                    calculate_financials(**values)
+
 
 if __name__ == "__main__":
     unittest.main()

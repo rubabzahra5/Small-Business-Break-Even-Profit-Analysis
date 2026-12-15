@@ -47,6 +47,16 @@ def calculate_financials(
     variable_cost = float(variable_cost)
     quantity = float(quantity)
 
+    inputs = {
+        "Fixed costs": fixed_costs,
+        "Selling price": selling_price,
+        "Variable cost": variable_cost,
+        "Quantity": quantity,
+    }
+    for label, value in inputs.items():
+        if not math.isfinite(value) or value < 0:
+            raise ValueError(f"{label} cannot be negative — please enter 0 or more.")
+
     contribution_margin = selling_price - variable_cost
     total_revenue = selling_price * quantity
     total_variable_cost = variable_cost * quantity
